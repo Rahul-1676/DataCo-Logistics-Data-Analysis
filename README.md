@@ -1,13 +1,20 @@
 # Logistics Data Analytics Internship
 
 ## About the Project
+
 This repository contains my work and practical assignments completed during the Logistics Data Analytics Internship. The project focuses on analyzing logistics and supply chain data using Python and its data analysis libraries.
 
-## Week 1: Data Collection and Cleaning Strategies
+The internship project uses the DataCo Smart Supply Chain Dataset to explore data cleaning, exploratory data analysis, demand forecasting, predictive modeling, and supply chain network optimization.
+
+---
+
+# Week 1: Data Collection and Cleaning Strategies
+
+## Project Overview
 
 The first week's task focused on exploring, cleaning, transforming, and preparing the DataCo Smart Supply Chain Dataset for analysis.
 
-### Objectives
+## Objectives
 - Understand the structure of logistics data.
 - Identify and handle missing values.
 - Check for duplicate records.
@@ -16,7 +23,7 @@ The first week's task focused on exploring, cleaning, transforming, and preparin
 - Analyze delivery performance.
 - Create visualizations to understand logistics data.
 
-### Tools and Technologies
+## Tools and Technologies
 - Python
 - Pandas
 - NumPy
@@ -24,7 +31,7 @@ The first week's task focused on exploring, cleaning, transforming, and preparin
 - Seaborn
 - Jupyter Notebook / Google Colab
 
-### Key Findings
+## Key Findings
 - Original dataset: 180,519 rows and 53 columns.
 - Final cleaned dataset: 180,519 rows and 55 columns.
 - Remaining missing values: 0.
@@ -33,25 +40,22 @@ The first week's task focused on exploring, cleaning, transforming, and preparin
 - Early deliveries: 24.02%.
 - On-time deliveries: 18.70%.
 
-### Repository Structure
+## Repository Structure
 ```text
-Logistics-Data-Analytics-Internship/
-│
-├── Week-1/
-│   ├── notebook/
-│   ├── visualizations/
-│   ├── report/
-│   └── README.md
-│
+Week-1/
+├── notebook/
+├── visualizations/
+├── report/
 └── README.md
 ```
 
-### Project Files
+## Project Files
 - **Notebook:** Contains the Python code and complete analysis.
 - **Visualizations:** Contains charts generated during the analysis.
 - **Report:** Contains the detailed Week 1 project report.
 
 ## Learning Outcomes
+
 Through this project, I gained practical experience in data cleaning, preprocessing, feature engineering, data validation, exploratory data analysis, and data visualization.
 
 ---
@@ -59,6 +63,7 @@ Through this project, I gained practical experience in data cleaning, preprocess
 # Week 2 – Exploratory Data Analysis (EDA)
 
 ## Project Overview
+
 This week focuses on performing Exploratory Data Analysis (EDA) on the DataCo Smart Supply Chain Dataset. The objective is to understand the dataset, identify patterns and relationships between variables, and extract meaningful insights using Python.
 
 ## Tasks Completed
@@ -91,6 +96,7 @@ This week focuses on performing Exploratory Data Analysis (EDA) on the DataCo Sm
 - `report/` – Detailed Week 2 project report.
 
 ## Conclusion
+
 The analysis provided a better understanding of the supply chain dataset through statistical exploration and data visualization. It also helped develop practical skills in data analysis, interpretation, and presenting insights.
 
 ---
@@ -98,6 +104,7 @@ The analysis provided a better understanding of the supply chain dataset through
 # Week 3 – Predictive Modeling for Demand Forecasting
 
 ## Project Overview
+
 The third week's task focused on applying predictive analytics and machine learning techniques to historical supply chain data to forecast demand.
 
 The objective was to analyze historical demand patterns, develop forecasting models, and evaluate their performance for both overall daily demand and selected product categories.
@@ -120,6 +127,7 @@ The objective was to analyze historical demand patterns, develop forecasting mod
 - Identified a significant structural change in demand around October 2017.
 
 ### 2. Category-Level Demand Analysis
+
 Selected the five highest-demand product categories:
 - Cleats
 - Women's Apparel
@@ -130,6 +138,7 @@ Selected the five highest-demand product categories:
 Daily demand was calculated and analyzed separately for each selected category.
 
 ### 3. Feature Engineering
+
 Created relevant features for predictive modeling:
 - Day of Week
 - Day of Month
@@ -140,6 +149,7 @@ Created relevant features for predictive modeling:
 - Time Index
 
 ### 4. Predictive Model Development
+
 Implemented and compared the following approaches:
 - Previous-Day Baseline
 - Seasonal Naive Baseline
@@ -149,6 +159,7 @@ Implemented and compared the following approaches:
 A chronological train-test split was used to maintain the time order of observations.
 
 ### 5. Model Evaluation
+
 Evaluated forecasting performance using:
 - **Mean Absolute Error (MAE)**
 - **Root Mean Squared Error (RMSE)**
@@ -181,6 +192,7 @@ The Previous-Day Baseline achieved the lowest overall prediction error across th
 - The models captured general demand patterns but did not consistently capture sudden daily fluctuations.
 
 ## Important Observation
+
 A significant structural change was observed around October 2017, when overall daily demand dropped sharply. The selected category demand series also became zero during the subsequent period.
 
 The reason for this change could not be established from the available dataset. Therefore, category-level forecasting was restricted to the period from January 2015 to September 2017.
@@ -192,31 +204,161 @@ The reason for this change could not be established from the available dataset. 
 - `README.md` – Week 3 project documentation.
 
 ## Conclusion
+
 This week's work demonstrated the application of predictive analytics to overall and category-level demand forecasting. The comparison showed that a simple Previous-Day Baseline performed better for overall demand across the complete test period, while Linear Regression provided the best category-level forecasting performance.
 
 The analysis also highlighted the importance of identifying structural changes in historical data before developing and interpreting forecasting models.
 
 ---
 
+# Week 4 – Supply Chain Network Optimization Using Python
+
+## Project Overview
+
+The fourth week's task focused on optimizing supply chain shipment allocation using data analytics and mathematical optimization techniques.
+
+Using the DataCo Smart Supply Chain Dataset, the project analyzes historical delivery performance across different geographical regions and shipping modes. An Integer Linear Programming (ILP) model was developed to allocate completed customer orders while minimizing estimated late-delivery risk under shipping capacity and budget constraints.
+
+## Objectives
+- Analyze historical delivery performance across different regions and shipping modes.
+- Calculate regional demand for completed orders.
+- Identify shipping modes with different historical late-delivery rates.
+- Develop an Integer Linear Programming optimization model.
+- Optimize regional shipment allocation while satisfying demand.
+- Consider shipping capacity and transportation cost constraints.
+- Compare historical and optimized allocation strategies.
+- Perform scenario analysis to evaluate changes in shipping capacity.
+
+## Tasks Completed
+
+### 1. Regional Demand Analysis
+- Aggregated product-item records into unique customer orders.
+- Excluded cancelled shipments from the optimization dataset.
+- Calculated completed-order demand across 23 geographical regions.
+- Analyzed historical shipping-mode allocation.
+
+### 2. Shipping Mode Performance Analysis
+- Calculated late-delivery rates for different shipping modes.
+- Examined delivery performance across geographical regions.
+- Created a regional late-delivery rate matrix.
+- Compared historical delivery patterns across shipping modes.
+
+### 3. Optimization Model Development
+
+Developed an Integer Linear Programming model with the following components:
+
+**Decision Variables:**
+- Number of orders assigned to each shipping mode in each region.
+
+**Objective Function:**
+- Minimize estimated late-delivery exposure using historical regional late-delivery rates.
+
+**Constraints:**
+- Fulfill demand in every region.
+- Respect shipping-mode capacity limits.
+- Stay within the assumed transportation budget.
+- Maintain non-negative integer shipment allocations.
+
+### 4. Optimization Implementation
+- Implemented the optimization model using `scipy.optimize.milp()`.
+- Used the HiGHS optimization solver.
+- Generated an optimized shipment allocation across 23 regions and four shipping modes.
+- Verified the optimization result and constraint feasibility.
+
+### 5. Scenario Analysis
+
+Evaluated different shipping capacity scenarios:
+- Base capacity scenario.
+- Higher Same Day capacity scenario.
+- Lower Same Day capacity scenario.
+
+Compared their estimated late-delivery rates and hypothetical transportation costs.
+
+### 6. Data Visualization
+
+Created visualizations to understand the optimization results:
+- Regional late-delivery rate heatmap.
+- Historical versus optimized shipping allocation comparison.
+
+## Tools and Libraries
+- Python
+- Pandas
+- NumPy
+- SciPy
+- HiGHS Optimization Solver
+- Matplotlib
+- Seaborn
+- Google Colab
+
+## Optimization Results
+
+The optimization model covered **62,897 completed orders across 23 regions and four shipping modes**.
+
+| Metric | Historical Allocation | Optimized Allocation |
+|---|---:|---:|
+| Estimated Late Orders | 36,048.15 | 30,885.88 |
+| Estimated Late Rate | 57.31% | 49.11% |
+| Hypothetical Cost Points | 669,900 | 641,548 |
+
+### Key Findings
+- Estimated late-delivery exposure decreased by approximately **14.32%**.
+- Estimated late-delivery rate decreased by **8.20 percentage points**.
+- Hypothetical transportation cost decreased by approximately **4.23%**.
+- The optimized allocation fulfilled regional demand while satisfying the model's assumed capacity and budget constraints.
+
+## Scenario Analysis Results
+
+| Scenario | Estimated Late Rate | Hypothetical Cost |
+|---|---:|---:|
+| Base Capacity | 49.11% | 641,548 |
+| Higher Same Day Capacity | 51.33% | 669,900 |
+| Lower Same Day Capacity | 49.13% | 603,816 |
+
+The scenario analysis showed that increasing the capacity of a particular shipping mode does not necessarily reduce estimated late-delivery risk. The outcome depends on the combined capacity, cost, and historical risk assumptions.
+
+## Important Assumptions and Limitations
+- The dataset does not provide actual transportation costs or operational shipping capacities.
+- Shipping costs and capacity limits were introduced as hypothetical assumptions for the optimization model.
+- Historical regional late-delivery rates were used as estimated risk coefficients.
+- Historical associations do not establish that changing a shipping mode will cause the same delivery outcome.
+- The historical allocation was used as a comparison reference and does not satisfy all the hypothetical capacity constraints.
+
+Therefore, the optimization results represent a planning scenario rather than guaranteed real-world improvements.
+
+## Project Files
+- `notebook/` – Notebook containing regional analysis, optimization model implementation, and scenario analysis.
+- `visualizations/` – Heatmap and historical-versus-optimized allocation charts.
+- `report/` – Detailed Week 4 project report.
+- `README.md` – Week 4 project documentation.
+
+## Conclusion
+
+This week's project demonstrated how data analytics and Integer Linear Programming can be applied to supply chain network optimization. The model explored how completed customer orders could be allocated across different shipping modes while considering regional demand, hypothetical shipping capacities, estimated delivery risk, and transportation costs.
+
+The results showed a reduction in estimated late-delivery exposure and hypothetical cost compared with the historical allocation reference. The project also highlighted the importance of mathematical optimization, scenario analysis, and clearly defined assumptions when developing data-driven supply chain solutions.
+
+---
+
 # Overall Project Conclusion
 
-Across the three weeks, this internship project covered the major stages of a practical data analytics workflow using the DataCo Smart Supply Chain Dataset.
+Across the four weeks, this internship project covered different stages of a practical logistics and supply chain analytics workflow using the DataCo Smart Supply Chain Dataset.
 
 - **Week 1:** Cleaned and prepared raw logistics data for analysis.
 - **Week 2:** Explored the dataset through statistical analysis, correlation studies, and visualizations.
 - **Week 3:** Applied feature engineering and predictive modeling techniques to forecast overall and category-level demand.
+- **Week 4:** Developed an Integer Linear Programming model to optimize regional shipment allocation while considering delivery risk, shipping capacity, and hypothetical transportation costs.
 
-The project provided practical experience in Python-based data analysis, data preprocessing, exploratory data analysis, visualization, feature engineering, machine learning, model evaluation, and technical documentation.
+The project provided practical experience in Python-based data analysis, data preprocessing, exploratory data analysis, visualization, feature engineering, machine learning, model evaluation, mathematical optimization, scenario analysis, and technical documentation.
 
-One of the key learnings was that more complex models do not always outperform simpler baseline approaches. Understanding the data and evaluating models in the correct chronological context are essential for reliable forecasting.
+One of the key learnings was that more complex models do not always outperform simpler baseline approaches. Understanding the data, evaluating models in the correct chronological context, and defining realistic constraints are essential for reliable analytical results.
 
-**Overall, this project strengthened my understanding of how data analytics and predictive modeling can support logistics operations, demand estimation, inventory planning, and data-driven decision-making.**
+**Overall, this internship strengthened my understanding of how data analytics, predictive modeling, and mathematical optimization can support logistics operations, demand forecasting, inventory planning, shipment allocation, and data-driven decision-making.**
 
 ---
 
 **Internship Project:** Logistics Data Analytics  
 **Dataset:** DataCo Smart Supply Chain Dataset  
-**Project Duration:** 3 Weeks  
-**Primary Tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn
+**Project Duration:** 4 Weeks  
+**Primary Tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, SciPy, HiGHS
 
 This repository will be updated with further internship tasks and projects.
