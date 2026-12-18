@@ -2,11 +2,13 @@
 
 ## About the Project
 
-This repository contains my work and practical assignments completed during the **Logistics Data Analytics Internship**. The project focuses on analyzing logistics and supply chain data using Python and its data analysis libraries.
+This repository contains my work, practical assignments, and project implementations completed during the **Logistics Data Analytics Internship**.
 
-The internship project uses the **DataCo Smart Supply Chain Dataset** to explore data cleaning, exploratory data analysis, demand forecasting, predictive modeling, supply chain network optimization, and logistics simulation.
+The internship focuses on analyzing logistics and supply chain data using Python and its data analysis, visualization, machine learning, optimization, and simulation libraries.
 
-Across five weeks, different analytical techniques were applied to understand supply chain operations, identify patterns, develop predictive models, optimize shipment allocation, and simulate different logistics operating conditions.
+The project uses the **DataCo Smart Supply Chain Dataset** to explore different aspects of supply chain operations, including data cleaning, exploratory data analysis, demand forecasting, predictive modeling, supply chain network optimization, logistics simulation, and integrated data science applications.
+
+Across six weeks, different analytical techniques were applied to understand supply chain operations, identify patterns, develop predictive models, optimize shipment allocation, simulate different logistics operating conditions, and explore risk-based delivery prioritization.
 
 ---
 
@@ -71,7 +73,9 @@ Through this project, I gained practical experience in data cleaning, preprocess
 
 ## Project Overview
 
-This week focuses on performing Exploratory Data Analysis (EDA) on the DataCo Smart Supply Chain Dataset. The objective is to understand the dataset, identify patterns and relationships between variables, and extract meaningful insights using Python.
+The second week's task focused on performing Exploratory Data Analysis (EDA) on the DataCo Smart Supply Chain Dataset.
+
+The objective was to understand the dataset, identify patterns and relationships between variables, and extract meaningful insights using Python.
 
 ## Tasks Completed
 
@@ -82,7 +86,7 @@ This week focuses on performing Exploratory Data Analysis (EDA) on the DataCo Sm
 - Created a histogram to understand shipping duration.
 - Used a box plot to examine the distribution of shipping duration.
 - Created scatter plots to study relationships between variables.
-- Interpreted each visualization and documented the findings.
+- Interpreted visualizations and documented the findings.
 
 ## Tools and Libraries
 
@@ -98,7 +102,7 @@ This week focuses on performing Exploratory Data Analysis (EDA) on the DataCo Sm
 - Shipping duration has a very strong positive correlation with actual shipping days (approximately 0.997).
 - Shipping duration and scheduled difference show a positive relationship.
 - Sales and shipping duration have almost no linear correlation (approximately 0.002).
-- The visualizations help identify patterns in shipping performance and sales-related data.
+- The visualizations helped identify patterns in shipping performance and sales-related data.
 
 ## Project Files
 
@@ -224,7 +228,9 @@ The reason for this change could not be established from the available dataset. 
 
 ## Conclusion
 
-This week's work demonstrated the application of predictive analytics to overall and category-level demand forecasting. The comparison showed that a simple Previous-Day Baseline performed better for overall demand across the complete test period, while Linear Regression provided the best category-level forecasting performance.
+This week's work demonstrated the application of predictive analytics to overall and category-level demand forecasting.
+
+The comparison showed that a simple Previous-Day Baseline performed better for overall demand across the complete test period, while Linear Regression provided the best category-level forecasting performance.
 
 The analysis also highlighted the importance of identifying structural changes in historical data before developing and interpreting forecasting models.
 
@@ -236,7 +242,9 @@ The analysis also highlighted the importance of identifying structural changes i
 
 The fourth week's task focused on optimizing supply chain shipment allocation using data analytics and mathematical optimization techniques.
 
-Using the DataCo Smart Supply Chain Dataset, the project analyzes historical delivery performance across different geographical regions and shipping modes. An Integer Linear Programming (ILP) model was developed to allocate completed customer orders while minimizing estimated late-delivery risk under shipping capacity and budget constraints.
+Using the DataCo Smart Supply Chain Dataset, the project analyzes historical delivery performance across different geographical regions and shipping modes.
+
+An Integer Linear Programming (ILP) model was developed to allocate completed customer orders while minimizing estimated late-delivery risk under shipping capacity and budget constraints.
 
 ## Objectives
 
@@ -365,7 +373,9 @@ Therefore, the optimization results represent a planning scenario rather than gu
 
 ## Conclusion
 
-This week's project demonstrated how data analytics and Integer Linear Programming can be applied to supply chain network optimization. The model explored how completed customer orders could be allocated across different shipping modes while considering regional demand, hypothetical shipping capacities, estimated delivery risk, and transportation costs.
+This week's project demonstrated how data analytics and Integer Linear Programming can be applied to supply chain network optimization.
+
+The model explored how completed customer orders could be allocated across different shipping modes while considering regional demand, hypothetical shipping capacities, estimated delivery risk, and transportation costs.
 
 The results showed a reduction in estimated late-delivery exposure and hypothetical cost compared with the historical allocation reference. The project also highlighted the importance of mathematical optimization, scenario analysis, and clearly defined assumptions when developing data-driven supply chain solutions.
 
@@ -436,6 +446,7 @@ The project uses historical supply chain data along with hypothetical assumption
 - Compared normal and disrupted delivery durations.
 
 **Results:**
+
 - Simulated deliveries: 30.
 - Disrupted deliveries: 7.
 - Average normal delivery duration: 3.47 days.
@@ -479,7 +490,7 @@ The project uses historical supply chain data along with hypothetical assumption
 
 ## Assumptions and Limitations
 
-### Assumptions
+**Assumptions:**
 
 - January 2015 to September 2017 is used as the historical reference period.
 - High-demand operations are represented by a hypothetical 25% increase in demand.
@@ -487,7 +498,7 @@ The project uses historical supply chain data along with hypothetical assumption
 - Each disrupted delivery receives an additional delay of 1–3 days.
 - Each scenario uses 30 simulated observations.
 
-### Limitations
+**Limitations:**
 
 - The simulation combines historical observations with hypothetical assumptions.
 - Only 30 observations are used per scenario.
@@ -505,7 +516,9 @@ The project uses historical supply chain data along with hypothetical assumption
 
 ## Conclusion
 
-This week's project demonstrated how Python can be used to perform simulation and scenario analysis for logistics operations. By examining normal operations, increased demand, and traffic disruption, the project provided an understanding of how different operating conditions can influence demand and delivery performance.
+This week's project demonstrated how Python can be used to perform simulation and scenario analysis for logistics operations.
+
+By examining normal operations, increased demand, and traffic disruption, the project provided an understanding of how different operating conditions can influence demand and delivery performance.
 
 The results showed an approximately 24.99% increase in average demand under the high-demand scenario and an additional 0.43 days in average delivery duration under traffic disruption.
 
@@ -513,9 +526,225 @@ The project highlighted the importance of simulation, statistical analysis, and 
 
 ---
 
+# Week 6: Integrated Logistics Data Science Project
+
+## Project Title
+
+**Reducing Late Deliveries Through Predictive Analytics and Logistics Optimization**
+
+## Project Overview
+
+The sixth week's task focused on integrating the concepts and techniques learned throughout the internship into a comprehensive data science project.
+
+The project uses the DataCo Smart Supply Chain Dataset to analyze delivery-risk patterns, develop a predictive model, evaluate its performance, and explore risk-based delivery prioritization.
+
+The objective was to demonstrate how data cleaning, exploratory data analysis, machine learning, and analytical decision-making can be combined to support logistics operations.
+
+## Objectives
+
+- Integrate data cleaning and preprocessing techniques.
+- Perform exploratory analysis of delivery-risk patterns.
+- Identify important factors associated with delivery risk.
+- Develop a machine learning model for delivery-risk classification.
+- Evaluate model performance using classification metrics.
+- Analyze feature importance.
+- Adjust prediction thresholds to improve at-risk detection.
+- Develop a risk-based delivery prioritization strategy.
+- Provide actionable recommendations for logistics monitoring.
+
+## Tasks Completed
+
+### 1. Data Loading and Preparation
+
+- Loaded the original DataCo Smart Supply Chain Dataset.
+- Inspected dataset structure, missing values, and duplicate records.
+- Selected 12 relevant analytical columns.
+- Converted the order date into datetime format.
+- Prepared a separate analytical DataFrame.
+- Created additional date-based features for predictive modeling.
+
+**Dataset Details:**
+
+- Original dataset: 180,519 rows and 53 columns.
+- Analytical dataset: 180,519 rows and 12 columns.
+- Missing values in analytical dataset: 0.
+- Duplicate records in analytical dataset: 0.
+
+### 2. Exploratory Data Analysis (EDA)
+
+Analyzed delivery-risk patterns across different dimensions:
+
+- Delivery-risk label distribution.
+- Shipping mode.
+- Geographical regions.
+- Monthly trends.
+- Order item quantity.
+
+**Key Findings:**
+
+- Records labelled at risk: 98,977 (54.83%).
+- Records not labelled at risk: 81,542 (45.17%).
+- First Class shipping showed a 95.32% risk-label proportion.
+- Second Class shipping showed a 76.63% risk-label proportion.
+- Same Day shipping showed a 45.74% risk-label proportion.
+- Standard Class shipping showed a 38.07% risk-label proportion.
+- Order quantity showed nearly identical average values across the two risk-label groups.
+
+### 3. Predictive Modeling
+
+Developed a Random Forest Classification model using Scikit-learn.
+
+**Model Configuration:**
+
+- Algorithm: Random Forest Classifier.
+- Number of estimators: 30.
+- Maximum depth: 12.
+- Minimum samples per leaf: 5.
+- Class weighting: Balanced.
+- Training-test split: 80:20.
+- Random state: 42.
+- Stratified sampling was used to maintain the target-class distribution.
+
+### 4. Model Evaluation
+
+Evaluated the model using:
+
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- Confusion Matrix.
+
+**Model Accuracy at Default Threshold: 70.03%.**
+
+The classification report showed:
+
+| Metric | Class 0 | Class 1 |
+|---|---:|---:|
+| Precision | 0.62 | 0.83 |
+| Recall | 0.85 | 0.57 |
+| F1-score | 0.72 | 0.68 |
+
+The model performed better at identifying records not labelled at risk than records labelled at risk.
+
+### 5. Feature Importance Analysis
+
+Analyzed the contribution of different input variables to the Random Forest model's predictions.
+
+**Top Five Features:**
+
+| Feature | Importance |
+|---|---:|
+| Scheduled Shipment Days | 32.13% |
+| First Class Shipping | 26.57% |
+| Standard Class Shipping | 19.14% |
+| Second Class Shipping | 13.66% |
+| Same Day Shipping | 2.26% |
+
+The results showed that scheduled shipment days and shipping mode were the most influential features in the model.
+
+### 6. Prediction Threshold Analysis
+
+Compared the default prediction threshold of 0.50 with an adjusted threshold of 0.40.
+
+The objective was to identify a larger proportion of records labelled at risk.
+
+**Results:**
+
+| Metric | Threshold 0.50 | Threshold 0.40 |
+|---|---:|---:|
+| Precision (Class 1) | 83.00% | 67.97% |
+| Recall (Class 1) | 57.00% | 71.29% |
+| F1-score (Class 1) | 68.00% | 69.59% |
+
+Lowering the threshold improved recall by approximately 14.29 percentage points, allowing the model to identify more records labelled at risk.
+
+The adjusted threshold was selected for further prioritization analysis.
+
+### 7. Risk-Based Delivery Prioritization
+
+Used the adjusted model predictions to classify test records into two categories:
+
+- High Priority.
+- Normal Priority.
+
+**Priority Distribution:**
+
+| Priority Group | Number of Records |
+|---|---:|
+| High Priority | 20,765 |
+| Normal Priority | 15,339 |
+
+**Actual Dataset Risk-Label Proportion:**
+
+| Priority Group | At-Risk Proportion |
+|---|---:|
+| High Priority | 67.97% |
+| Normal Priority | 37.05% |
+
+The high-priority group contained a larger proportion of records labelled at risk, indicating that model predictions can help distinguish groups requiring different levels of monitoring attention.
+
+### 8. Data Visualization and Recommendations
+
+Created visualizations to communicate:
+
+- Delivery-risk distribution.
+- Shipping-mode risk patterns.
+- Regional delivery-risk patterns.
+- Monthly risk trends.
+- Feature importance.
+- Model performance.
+- At-risk proportions across priority groups.
+
+Developed recommendations for shipment monitoring, scheduling, regional performance analysis, and operational planning.
+
+## Tools and Libraries
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Google Colab
+
+## Key Findings
+
+- The Random Forest model achieved 70.03% accuracy at the default threshold.
+- Adjusting the threshold to 0.40 increased recall for the at-risk class to 71.29%.
+- Scheduled shipment days and shipping mode were the most influential model features.
+- The high-priority group had a 67.97% at-risk label proportion compared with 37.05% in the normal-priority group.
+- Predictive analytics can support the identification and monitoring of potentially risky deliveries.
+
+## Important Assumptions and Limitations
+
+- The model predicts the dataset's existing `Late_delivery_risk` labels.
+- It does not independently establish actual future delivery delays.
+- Feature importance indicates how the model uses its inputs and does not establish causation.
+- The threshold comparison is exploratory and requires further validation.
+- The prioritization strategy is a proposed analytical approach, not a tested real-world intervention.
+- Independent delivery outcomes and operational testing are necessary before claiming actual reductions in late deliveries.
+
+## Project Files
+
+- **notebook/** – Notebook containing data preparation, exploratory analysis, predictive modeling, model evaluation, feature importance, threshold adjustment, prioritization, and visualizations.
+- **visualizations/** – Charts generated during the integrated analysis.
+- **report/** – Final Week 6 project report documenting methodology, findings, results, limitations, and recommendations.
+- **README.md** – Project documentation.
+
+## Conclusion
+
+This week's project demonstrated how multiple data science techniques can be integrated to analyze delivery-risk patterns and support logistics decision-making.
+
+The Random Forest model achieved 70.03% accuracy, while threshold adjustment improved recall for the at-risk class to 71.29%. The resulting risk-based prioritization approach separated test records into groups with different proportions of the existing risk label.
+
+The project provided practical experience in integrating exploratory data analysis, predictive modeling, model evaluation, feature importance, and risk-based prioritization into a single analytical workflow.
+
+---
+
 # Overall Project Conclusion
 
-Across five weeks, this internship project covered different stages of a practical logistics and supply chain analytics workflow using the DataCo Smart Supply Chain Dataset.
+Across six weeks, this internship project covered different stages of a practical logistics and supply chain analytics workflow using the DataCo Smart Supply Chain Dataset.
 
 **Week 1:** Cleaned and prepared raw logistics data for analysis.
 
@@ -527,7 +756,11 @@ Across five weeks, this internship project covered different stages of a practic
 
 **Week 5:** Applied Python-based simulation and scenario analysis to examine the potential impact of increased demand and traffic disruption on logistics operations.
 
-The project provided practical experience in:
+**Week 6:** Integrated data science techniques to analyze delivery-risk patterns, develop a Random Forest classification model, evaluate model performance, and explore risk-based delivery prioritization.
+
+## Key Learning Outcomes
+
+The internship provided practical experience in:
 
 - Python-based data analysis.
 - Data cleaning and preprocessing.
@@ -535,10 +768,11 @@ The project provided practical experience in:
 - Data visualization.
 - Feature engineering.
 - Predictive modeling and demand forecasting.
-- Model evaluation.
+- Machine learning model evaluation.
 - Mathematical optimization.
 - Integer Linear Programming.
 - Simulation and scenario analysis.
+- Risk-based prioritization.
 - Statistical interpretation.
 - Technical documentation.
 
@@ -550,12 +784,12 @@ Overall, this internship strengthened my understanding of how data analytics, pr
 
 ---
 
-## Internship Information
+# Internship Information
 
 | Detail | Description |
 |---|---|
 | Internship | Logistics Data Analytics Internship |
-| Project Duration | 5 Weeks |
+| Project Duration | 6 Weeks |
 | Dataset | DataCo Smart Supply Chain Dataset |
 | Primary Language | Python |
 | Development Environment | Google Colab |
@@ -567,4 +801,6 @@ Overall, this internship strengthened my understanding of how data analytics, pr
 
 ---
 
-**This repository documents my learning journey and practical work throughout the Logistics Data Analytics Internship. It will be updated with further internship tasks and projects.**
+**This repository documents my learning journey, technical development, and practical project work throughout the Logistics Data Analytics Internship.**
+
+It demonstrates the application of Python, data analytics, machine learning, optimization, and simulation techniques to supply chain and logistics-related problems.
